@@ -1,0 +1,35 @@
+<div class="form-card">
+  <h1 class="form-title">새 단어 추가</h1>
+
+  <form action="/<%= locals.username %>/add" method="post">
+    <div class="inline-fields">
+      <div class="form-group">
+        <label for="title" class="form-label">title</label>
+        <input type="text" id="title" name="title" class="form-input" placeholder="예: nmap" required>
+      </div>
+      <div class="form-group">
+        <label for="phase" class="form-label">phase</label>
+        <input type="text" id="phase" name="phase" class="form-input" placeholder="예: recon">
+      </div>
+      <div class="form-group">
+        <label for="tag" class="form-label">tag</label>
+        <input type="text" id="tag" name="tag" class="form-input" placeholder="예: network, scan, tcp">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="command" class="form-label">command</label>
+      <input type="text" id="command" name="command" class="form-input" placeholder="예: nmap -sC -sV -p- target">
+    </div>
+
+    <div class="form-group">
+      <label for="source_uri" class="form-label">source_uri</label>
+      <input type="text" id="source_uri" name="source_uri" class="form-input" placeholder="예: https://nmap.org/">
+    </div>
+
+    <div class="form-footer">
+      <a href="/<%= locals.username %>/items" class="btn-cancel">취소</a>
+      <button type="submit" class="btn-submit">add</button>
+    </div>
+  </form>
+</div>

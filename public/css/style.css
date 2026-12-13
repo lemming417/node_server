@@ -1,0 +1,449 @@
+/* 기본 초기화 및 폰트 설정 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  background-color: #ffffff;
+  color: #222222;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 상단 미니멀 헤더 (로그인/홈 이동용) */
+.top-nav {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.top-nav a {
+  color: #666666;
+  text-decoration: none;
+}
+
+.top-nav a:hover {
+  color: #111111;
+  text-decoration: underline;
+}
+
+/* 메인 컨테이너 */
+.container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.container-center {
+  justify-content: center;
+  padding-bottom: 120px;
+}
+
+/* 타이틀 */
+.site-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.site-title a {
+  color: #111111;
+  text-decoration: none;
+}
+
+/* 검색바 (알약 형태) */
+.search-form {
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid #222222;
+  border-radius: 999px;
+  background-color: #ffffff;
+}
+
+.search-box:focus-within {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+  color: #222222;
+}
+
+.search-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 8px;
+  color: #222222;
+}
+
+/* 원형 추가(+) 버튼 */
+.btn-add-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #222222;
+  border-radius: 50%;
+  color: #222222;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  margin-top: 12px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-add-circle:hover {
+  background-color: #222222;
+  color: #ffffff;
+}
+
+/* 데이터 리스트 (items, search) */
+.item-list {
+  width: 100%;
+  border-top: 1.5px solid #222222;
+  margin-bottom: 24px;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  gap: 12px;
+}
+
+.item-row:hover {
+  background-color: #fafafa;
+}
+
+.item-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  font-size: 14px;
+}
+
+.field-title {
+  font-weight: 700;
+  color: #111111;
+  min-width: 90px;
+}
+
+.field-badge {
+  padding: 2px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #444444;
+  background-color: #f7f7f7;
+}
+
+.field-command {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  background-color: #f1f3f5;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #111111;
+}
+
+.field-tag {
+  font-size: 12px;
+  color: #666666;
+}
+
+/* 수정 / 삭제 액션 아이콘 영역 */
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #222222;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #222222;
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  background-color: #222222;
+  color: #ffffff;
+}
+
+.btn-icon-delete {
+  border-radius: 50%;
+}
+
+.btn-icon-delete:hover {
+  background-color: #d93025;
+  border-color: #d93025;
+  color: #ffffff;
+}
+
+/* 폼 카드 (add, edit, login) */
+.form-card {
+  width: 100%;
+  max-width: 680px;
+  border: 1.5px solid #222222;
+  padding: 32px;
+  background-color: #ffffff;
+}
+
+.form-card-sm {
+  max-width: 380px;
+}
+
+.form-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* 가로 인라인 필드 그리드 (와이어프레임의 1줄 배치 반영) */
+.inline-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.inline-fields .form-group {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #444444;
+}
+
+.form-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #222222;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #222222;
+}
+
+.form-input:focus {
+  outline: 2px solid #222222;
+  outline-offset: -1px;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-submit {
+  height: 38px;
+  padding: 0 20px;
+  border: 1.5px solid #222222;
+  border-radius: 4px;
+  background-color: #222222;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #444444;
+}
+
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  color: #444444;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn-cancel:hover {
+  border-color: #222222;
+  color: #222222;
+}
+
+/* 검색 결과 없음 (nosearch) */
+.empty-state {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  padding: 36px 16px;
+  border-top: 1px solid #222222;
+  color: #666666;
+  font-size: 15px;
+}
+
+/* index 페이지를 위한 CSS 라는데요?*/
+.hero {
+    text-align: center;
+    padding: 40px 0 48px;
+    max-width: 640px;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid #222222;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 16px;
+    color: #111111;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: #555555;
+    margin-bottom: 32px;
+    word-break: keep-all;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 24px;
+    background-color: #222222;
+    color: #ffffff;
+    border: 1.5px solid #222222;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    background-color: #444444;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 24px;
+    background-color: #ffffff;
+    color: #222222;
+    border: 1.5px solid #222222;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-secondary:hover {
+    background-color: #f5f5f5;
+  }
+
+  /* 3단 특징 그리드 */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 48px;
+  }
+  .feature-card {
+    border: 1px solid #222222;
+    border-radius: 6px;
+    padding: 24px;
+    background-color: #ffffff;
+  }
+  .feature-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #111111;
+  }
+  .feature-card p {
+    font-size: 14px;
+    color: #555555;
+    word-break: keep-all;
+  }
+
+  /* 미리보기 섹션 */
+  .preview-section {
+    width: 100%;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 36px;
+  }
+  .preview-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #666666;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }

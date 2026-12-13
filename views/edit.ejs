@@ -1,0 +1,35 @@
+<div class="form-card">
+  <h1 class="form-title">단어 수정</h1>
+
+  <form action="/<%= locals.username %>/edit/<%= data._id %>?_method=PUT" method="post">
+    <div class="inline-fields">
+      <div class="form-group">
+        <label for="title" class="form-label">title</label>
+        <input type="text" id="title" name="title" class="form-input" value="<%= data.title %>">
+      </div>
+      <div class="form-group">
+        <label for="phase" class="form-label">phase</label>
+        <input type="text" id="phase" name="phase" class="form-input" value="<%= data.phase %>">
+      </div>
+      <div class="form-group">
+        <label for="tag" class="form-label">tag</label>
+        <input type="text" id="tag" name="tag" class="form-input" value="<%= data.tag %>">
+      </div>
+    </div>
+
+  <div class="form-group">
+    <label for="command" class="form-label">command</label>
+    <input type="text" id="command" name="command" class="form-input" value="<%= data.command %>">
+  </div>
+
+  <div class="form-group">
+    <label for="source_uri" class="form-label">source_uri</label>
+    <input type="text" id="source_uri" name="source_uri" class="form-input" value="<%= data.source_uri %>">
+  </div>
+
+  <div class="form-footer">
+    <a href="/<%= locals.username %>/items" class="btn-cancel">취소</a>
+    <button type="submit" class="btn-submit">update</button>
+  </div>
+  </form>
+</div>

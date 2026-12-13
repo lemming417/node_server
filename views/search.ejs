@@ -1,0 +1,40 @@
+<h1 class="site-title"><a href="/">새로쓰는 단어 사전</a></h1>
+
+<form class="search-form" action="/<%= locals.username %>/search" method="post">
+  <div class="search-box">
+    <input type="text" name="tag" class="search-input" placeholder="검색어를 입력하세요">
+    <button type="submit" class="search-btn" aria-label="검색">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+  </div>
+</form>
+
+<div class="item-list">
+   <% items.forEach(item => { %>
+    <div class="item-row">
+      <div class="item-fields">
+        <span class="field-title"><%= item.title%></span>
+        <span class="field-badge"><%= item.phase%></span>
+        <span class="field-command" onclick="copyValue('<%= item.command%>')" ><%= item.command %></span>
+        <span class="field-tag"><%= item.tag %></span>
+      </div>
+
+      <div class="item-actions">
+        <a href="/<%= item.username %>/edit/<%= item._id %>" class="btn-icon" title="수정" aria-label="수정">✎</a>
+        <form action="/<%= item.username %>/delete/<%= item._id %>?_method=DELETE" method="post">
+          <button type="submit" class="btn-icon btn-icon-delete" title="삭제" aria-label="삭제">✕</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      function copyValue(str) {
+        navigator.clipboard.writeText(str);
+      }
+    </script>
+   <% }) %>
+</div>
+
+<a href="/<%= locals.username %>/add" class="btn-add-circle" aria-label="새 단어 추가">+</a>
