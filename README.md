@@ -37,6 +37,10 @@ npm install
 ```
 
 ## 실행
+
+1. .env 파일 생성
+2. `MONGODB_URI`, `JWT_SECRET` 설정
+
 ```
 node app
 ```
